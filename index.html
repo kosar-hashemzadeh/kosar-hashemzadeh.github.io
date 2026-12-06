@@ -1,237 +1,527 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kosar Hashemzadeh | Portfolio</title>
+
+<title>Kosar Hashemzadeh | Personal Portfolio</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#0b1120;
-color:#e2e8f0;
-line-height:1.8;
+:root {
+    --background: #0d1321;
+    --card: #121e30;
+    --accent: #64e2d4;
+    --text: #f1f5f9;
+    --muted: #a7b3c5;
+    --border: #243247;
 }
-.container{
-max-width:1000px;
-margin:auto;
-padding:30px;
+
+* {
+    box-sizing: border-box;
 }
-header{
-padding:85px 0 55px;
-border-bottom:1px solid #263449;
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.8;
 }
-.tag{
-color:#5eead4;
-font-size:13px;
-letter-spacing:3px;
-text-transform:uppercase;
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 70px 32px 30px;
 }
-h1{
-font-size:clamp(36px,6vw,64px);
-line-height:1.15;
-margin:20px 0;
-color:white;
+
+header {
+    padding: 25px 0 45px;
+    border-bottom: 1px solid var(--border);
 }
-.subtitle{
-font-size:23px;
-color:#94a3b8;
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    text-transform: uppercase;
 }
-h2{
-font-size:28px;
-color:#5eead4;
-margin-bottom:20px;
+
+h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.2;
+    margin: 18px 0;
+    letter-spacing: -1px;
 }
-h3{color:white;margin-top:0}
-section{padding:30px 0}
-p{color:#cbd5e1}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-gap:20px;
+
+.subtitle {
+    color: var(--muted);
+    font-size: 23px;
+    margin-bottom: 18px;
 }
-.card{
-background:#111c30;
-border:1px solid #263449;
-padding:25px;
-border-radius:14px;
+
+p {
+    color: #cbd5e1;
+    font-size: 15px;
+    margin: 12px 0;
 }
-.skills{
-display:flex;
-flex-wrap:wrap;
-gap:10px;
+
+.button {
+    display: inline-block;
+    background: var(--accent);
+    color: #0d1321;
+    padding: 11px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 20px;
+    transition: 0.2s;
 }
-.skill{
-background:#172a3d;
-color:#99f6e4;
-padding:8px 16px;
-border-radius:7px;
-font-size:14px;
+
+.button:hover {
+    background: #a0f4e9;
+    transform: translateY(-2px);
 }
-.button{
-display:inline-block;
-background:#5eead4;
-color:#0b1120;
-padding:12px 24px;
-border-radius:8px;
-text-decoration:none;
-font-weight:bold;
-margin-top:15px;
+
+section {
+    margin-top: 65px;
 }
-.label{
-font-size:12px;
-color:#5eead4;
-letter-spacing:1px;
+
+h2 {
+    color: var(--accent);
+    font-size: 27px;
+    margin: 0 0 25px;
 }
-footer{
-border-top:1px solid #263449;
-padding:30px 0;
-color:#94a3b8;
-font-size:13px;
+
+h3 {
+    font-size: 18px;
+    margin: 5px 0 18px;
+    line-height: 1.5;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.grid-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: var(--accent);
+}
+
+.card-label {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background: #183044;
+    color: #a4e8e4;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.project-featured {
+    border-left: 3px solid var(--accent);
+    margin-bottom: 20px;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+.project-details {
+    padding-left: 20px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.project-details li {
+    margin-bottom: 5px;
+}
+
+footer {
+    margin-top: 35px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 35px 20px 20px;
+    }
+
+    .grid-two,
+    .grid-three {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        margin-top: 45px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .subtitle {
+        font-size: 19px;
+    }
 }
 </style>
 </head>
+
 <body>
+
 <div class="container">
 
 <header>
-<div class="tag">Personal Portfolio</div>
-<h1>Kosar Hashemzadeh</h1>
-<div class="subtitle">
-Data Science MSc Student
-</div>
-<p>
-Data Analytics · Artificial Intelligence · Workflow Automation
-</p>
-<p>
-Based in Dresden, Germany | Open to remote working student opportunities
-</p>
-<a class="button"
-href="https://github.com/kosar-hashemzadeh">
-View GitHub Profile
-</a>
+
+    <div class="eyebrow">Personal Portfolio</div>
+
+    <h1>Kosar Hashemzadeh</h1>
+
+    <div class="subtitle">
+        Data Science MSc Student
+    </div>
+
+    <p>
+        Data Analytics · Artificial Intelligence · Workflow Automation
+    </p>
+
+    <p>
+        Based in Dresden, Germany |
+        Open to remote working student opportunities
+    </p>
+
+    <a class="button"
+       href="https://github.com/kosar-hashemzadeh"
+       target="_blank"
+       rel="noopener noreferrer">
+        View GitHub Profile
+    </a>
+
 </header>
 
-<section>
-<h2>01 / About Me</h2>
-<p>
-I am a Data Analytics graduate and currently pursuing a Master's degree in Data Science at Brandenburg University of Technology Cottbus-Senftenberg, Germany.
-</p>
-<p>
-My interests include artificial intelligence, data-driven decision-making, intelligent workflow automation, and the practical application of emerging technologies to real-world business challenges.
-</p>
-<p>
-I am seeking a working student opportunity where I can contribute, develop practical technical skills, and grow within an innovative international team.
-</p>
-</section>
 
 <section>
-<h2>02 / Education</h2>
-<div class="grid">
 
-<div class="card">
-<div class="label">2026 – PRESENT</div>
-<h3>MSc Data Science</h3>
-<p>
-Brandenburg University of Technology
-Cottbus-Senftenberg, Germany
-</p>
-</div>
+    <h2>01 / About Me</h2>
 
-<div class="card">
-<div class="label">2022 – 2026</div>
-<h3>BSc Data Analytics</h3>
-<p>
-University of Campania Luigi Vanvitelli,
-Italy
-</p>
-</div>
+    <p>
+        I am a Data Analytics graduate and currently pursuing a
+        Master's degree in Data Science at Brandenburg University
+        of Technology Cottbus-Senftenberg, Germany.
+    </p>
 
-</div>
+    <p>
+        My multidisciplinary academic background also includes
+        Bachelor's degrees in Tourism Management and Music,
+        bringing together analytical thinking, business understanding
+        and creativity.
+    </p>
+
+    <p>
+        My interests include artificial intelligence, data-driven
+        decision-making, intelligent workflow automation, and the
+        practical application of emerging technologies to real-world
+        business challenges.
+    </p>
+
+    <p>
+        I am currently developing practical projects involving
+        AI integration, automated business processes, data analysis
+        and intelligent customer support systems.
+    </p>
+
+    <p>
+        I am seeking a working student opportunity where I can
+        contribute, develop practical technical skills, and grow
+        within an innovative international team.
+    </p>
+
 </section>
+
 
 <section>
-<h2>03 / Areas of Interest</h2>
-<div class="skills">
-<span class="skill">Data Analytics</span>
-<span class="skill">Data Science</span>
-<span class="skill">Artificial Intelligence</span>
-<span class="skill">Prompt Engineering</span>
-<span class="skill">Workflow Automation</span>
-<span class="skill">Data Visualization</span>
-<span class="skill">Business Intelligence</span>
-<span class="skill">Process Optimization</span>
-</div>
+
+    <h2>02 / Education</h2>
+
+    <div class="grid-two">
+
+        <div class="card">
+
+            <div class="card-label">
+                2026 – Present
+            </div>
+
+            <h3>MSc Data Science</h3>
+
+            <p>
+                Brandenburg University of Technology
+                Cottbus-Senftenberg, Germany
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                2022 – 2026
+            </div>
+
+            <h3>BSc Data Analytics</h3>
+
+            <p>
+                University of Campania Luigi Vanvitelli, Italy
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Bachelor's Degree
+            </div>
+
+            <h3>Tourism Management</h3>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Bachelor's Degree
+            </div>
+
+            <h3>Music</h3>
+
+        </div>
+
+    </div>
+
 </section>
+
 
 <section>
-<h2>04 / Project Roadmap</h2>
-<p>
-Practical projects planned to develop my
-AI and automation skills.
-</p>
-<div class="grid">
 
-<div class="card">
-<div class="label">PLANNED PROJECT</div>
-<h3>AI Email Automation</h3>
-<p>
-Exploring automated email classification,
-information extraction and response generation.
-</p>
-</div>
+    <h2>03 / Areas of Interest</h2>
 
-<div class="card">
-<div class="label">PLANNED PROJECT</div>
-<h3>Automated Data Analysis</h3>
-<p>
-Developing a workflow for processing structured
-datasets and generating analytical summaries.
-</p>
-</div>
+    <div class="tags">
 
-<div class="card">
-<div class="label">PLANNED PROJECT</div>
-<h3>AI Reporting Assistant</h3>
-<p>
-Exploring AI-assisted report generation
-and business process optimization.
-</p>
-</div>
+        <span class="tag">Data Analytics</span>
+        <span class="tag">Data Science</span>
+        <span class="tag">Artificial Intelligence</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Workflow Automation</span>
+        <span class="tag">Data Visualization</span>
+        <span class="tag">Business Intelligence</span>
+        <span class="tag">Process Optimization</span>
+        <span class="tag">Business Process Automation</span>
+        <span class="tag">LLM Integration</span>
 
-</div>
+    </div>
+
 </section>
+
 
 <section>
-<h2>05 / Languages</h2>
-<div class="skills">
-<span class="skill">Persian – Native</span>
-<span class="skill">English</span>
-<span class="skill">German – A1, Learning</span>
-</div>
+
+    <h2>04 / Projects &amp; Roadmap</h2>
+
+    <p>
+        Practical projects focused on developing my AI,
+        data analytics and automation skills.
+    </p>
+
+    <div class="card project-featured">
+
+        <div class="card-label">
+            Completed Prototype
+        </div>
+
+        <h3>
+            Smart Email Automation – AI-Powered Customer Support
+        </h3>
+
+        <p>
+            An intelligent customer support automation prototype
+            demonstrating both traditional rule-based automation
+            and AI-powered email processing using Google Gemini.
+        </p>
+
+        <ul class="project-details">
+
+            <li>Automated email classification</li>
+
+            <li>Rule-based and AI-powered priority assignment</li>
+
+            <li>Customer sentiment analysis</li>
+
+            <li>Personalized AI-generated response drafts</li>
+
+            <li>Structured JSON output</li>
+
+            <li>Google Gemini API integration</li>
+
+            <li>Tested using simulated customer support emails</li>
+
+        </ul>
+
+        <div class="tags">
+
+            <span class="tag">n8n</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Google Gemini</span>
+            <span class="tag">JSON</span>
+            <span class="tag">LLM</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">API Integration</span>
+
+        </div>
+
+        <a class="project-link"
+           href="https://github.com/kosar-hashemzadeh/smart-email-automation"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            View Project on GitHub &#8599;
+
+        </a>
+
+    </div>
+
+    <div class="grid-two">
+
+        <div class="card">
+
+            <div class="card-label">
+                Planned Project
+            </div>
+
+            <h3>Automated Data Analysis</h3>
+
+            <p>
+                Developing a workflow for processing structured
+                datasets and generating analytical summaries.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Planned Project
+            </div>
+
+            <h3>AI Reporting Assistant</h3>
+
+            <p>
+                Exploring AI-assisted report generation and
+                business process optimization.
+            </p>
+
+        </div>
+
+    </div>
+
 </section>
 
+
 <section>
-<h2>06 / Availability</h2>
-<div class="card">
-<h3>Open to Working Student Opportunities</h3>
-<p>
-Remote opportunities in AI, data analytics,
-automation and technology.
-</p>
-<p>
-Available for part-time employment
-alongside my Master's studies.
-</p>
-</div>
+
+    <h2>05 / Languages</h2>
+
+    <div class="tags">
+
+        <span class="tag">
+            Persian – Native
+        </span>
+
+        <span class="tag">
+            English – C1
+        </span>
+
+        <span class="tag">
+            Italian – B2
+        </span>
+
+        <span class="tag">
+            German – Currently learning A1
+        </span>
+
+    </div>
+
 </section>
+
+
+<section>
+
+    <h2>06 / Availability</h2>
+
+    <div class="card">
+
+        <h3>
+            Open to Working Student Opportunities
+        </h3>
+
+        <p>
+            Remote opportunities in AI, data analytics,
+            automation and technology.
+        </p>
+
+        <p>
+            Available for part-time employment alongside
+            my Master's studies.
+        </p>
+
+    </div>
+
+</section>
+
 
 <footer>
-Kosar Hashemzadeh | Data Science Portfolio
+
+    Kosar Hashemzadeh | Data Science Portfolio
+
 </footer>
 
 </div>
+
 </body>
 </html>
